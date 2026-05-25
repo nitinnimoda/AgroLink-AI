@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user in the system (Farmer, Customer, or Admin)",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["farmer", "customer", "admin"] },
+        "name": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["email", "role", "name"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Represents an agricultural product listed by a farmer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "farmerId": { "type": "string" },
+        "farmerName": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "rating": { "type": "number" },
+        "organic": { "type": "boolean" },
+        "stock": { "type": "number" },
+        "description": { "type": "string" }
+      },
+      "required": ["name", "farmerId", "farmerName", "price", "category", "imageUrl", "stock"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Represents a customer order",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "items": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered"] },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "items", "status", "total", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Privacy-restricted user profiles"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Public product listings"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer purchase records"
+    }
+  }
+}

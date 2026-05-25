@@ -1,0 +1,6 @@
+{
+  "name": "AgroLink AI",
+  "description": "A premium agriculture technology platform combining AI-driven logistics, smart dynamic pricing, and a farm-to-doorstep marketplace.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
